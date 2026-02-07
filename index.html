@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trợ lý nói chậm</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family:sans-serif;padding:16px">
+
+<h2>🧠 Trợ lý phục hồi nói</h2>
+<p id="day"></p>
+<p id="task" style="font-size:18px;"></p>
+
+<button onclick="showMsg(1)">🫁 Nhắc thở</button>
+<button onclick="showMsg(2)">🛑 Trấn an</button>
+<button onclick="showMsg(3)">📈 Tiến bộ</button>
+
+<p id="msg" style="margin-top:16px;color:#555"></p>
+
+<script>
+let start = localStorage.getItem("an_start");
+if (!start) {
+  start = Date.now();
+  localStorage.setItem("an_start", start);
+}
+
+let day = Math.floor((Date.now() - start) / (1000*60*60*24)) + 1;
+if (day > 30) day = 30;
+
+document.getElementById("day").innerText = "Ngày " + day + " / 30";
+
+const task = [
+"Đứng yên 3 giây trước khi nói.",
+"Thở ra nhẹ khi mở miệng.",
+"Cho phép mình nói chậm, không chỉnh.",
+"Không kiểm soát phát âm khi đang nói.",
+"Nói ít lại, nhưng chậm.",
+"Nhìn cố định 1 điểm khi nói.",
+"Chỉ ghi: hôm nay không chạy trốn.",
+"Nói 2–3 từ.",
+"Dừng 1 nhịp giữa câu.",
+"Chấp nhận im lặng.",
+"Người đứng hơn đối diện.",
+"Không giải thích dài.",
+"Lặp câu đơn giản.",
+"Cơ thể đã giảm – ghi nhận.",
+"Nói 1 câu ngắn với người lạ.",
+"Giao tiếp mắt 1–2 giây.",
+"Không xin lỗi vì nói chậm.",
+"Nói dù tim còn.",
+"Chấp nhận nhẹ.",
+"Nói chậm có chủ đích.",
+"Ghi nhận tiến bộ nhỏ.",
+"Không kiểm tra mình nói thế nào.",
+"Tin cơ thể không.",
+"Giữ nhịp đều.",
+"Nói tự nhiên, không diễn.",
+"Không so với người khác.",
+"Tập trung nội dung, không phát âm.",
+"Chậm là phong cách.",
+"Không tự động.",
+"Bạn phục hồi chức năng giao tiếp."
+];
+
+document.getElementById("task").innerText =
+"Hôm nay:\n" + task[day - 1];
+
+function showMsg(type) {
+  const messages = {
+    1: "Chưa cần nói hay.\nThở ra trước.\nRồi nói chậm.",
+    2: "Cơ thể đang bảo vệ bạn.\nĐứng yên 3 giây.\nKhông cần sửa.",
+    3: "Hôm nay chỉ cần:\nchậm hơn hôm qua 5%."
+  };
+  document.getElementById("msg").innerText = messages[type];
+}
+</script>
+
+</body>
+</html>
